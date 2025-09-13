@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Create Task{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 shadow rounded-lg">
+    <h2 class="text-2xl font-bold mb-6">Create New Task</h2>
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="w-full bg-indigo-600 text-white p-3 rounded-lg hover:bg-indigo-700">Add Task</button>
+    </form>
+</div>
+{% endblock %}

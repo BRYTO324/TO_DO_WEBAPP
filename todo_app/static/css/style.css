@@ -1,0 +1,14 @@
+/* static/css/style.css */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-gradient {
+    background: linear-gradient(to right, #4f46e5, #3b82f6);
+    color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(to right, #3b82f6, #4f46e5);
+}

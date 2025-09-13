@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-gradient text-white text-center rounded-top-4" 
+             style="background: linear-gradient(135deg, #4f46e5, #3b82f6);">
+          <h3 class="mb-0">Edit Profile</h3>
+        </div>
+        <div class="card-body p-4">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Profile Picture Preview -->
+            <div class="text-center mb-4">
+              {% if user.profile.image %}
+                <img src="{{ user.profile.image.url }}" 
+                     alt="Profile Picture" 
+                     class="rounded-circle shadow-sm border"
+                     width="120" height="120">
+              {% else %}
+                <img src="https://via.placeholder.com/120" 
+                     alt="Default Avatar" 
+                     class="rounded-circle shadow-sm border">
+              {% endif %}
+            </div>
+
+            <!-- Profile Fields -->
+            <div class="form-group mb-3">
+              <label class="fw-semibold">Username</label>
+              <input type="text" class="form-control rounded-3" name="username" 
+                     value="{{ user.username }}" required>
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="fw-semibold">Email</label>
+              <input type="email" class="form-control rounded-3" name="email" 
+                     value="{{ user.email }}" required>
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="fw-semibold">Profile Picture</label>
+              <input type="file" class="form-control rounded-3" name="image">
+            </div>
+
+            <div class="form-group mb-3">
+              <label class="fw-semibold">Bio</label>
+              <textarea class="form-control rounded-3" name="bio" rows="3">{{ user.profile.bio }}</textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-primary rounded-3 shadow-sm">
+                <i class="bi bi-save"></i> Save Changes
+              </button>
+              <a href="{% url 'profile' %}" class="btn btn-outline-secondary rounded-3 shadow-sm">
+                <i class="bi bi-x-circle"></i> Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

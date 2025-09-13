@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Edit Task{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 shadow rounded-lg">
+    <h2 class="text-2xl font-bold mb-6">Edit Task</h2>
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="w-full bg-green-600 text-white p-3 rounded-lg hover:bg-green-700">Update Task</button>
+    </form>
+</div>
+{% endblock %}

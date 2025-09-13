@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}My Tasks{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="mb-3 text-primary">My Task List</h2>
+  <a href="{% url 'task_create' %}" class="btn btn-success mb-3">+ Add Task</a>
+
+  <table class="table table-striped table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ task.title }}</td>
+        <td>{{ task.description|truncatechars:50 }}</td>
+        <td>
+          {% if task.completed %}
+            <span class="badge bg-success">Completed</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+          {% endif %}
+        </td>
+        <td>{{ task.created_at|date:"M d, Y" }}</td>
+        <td>
+          <a href="{% url 'task_update' task.id %}" class="btn btn-sm btn-primary">Edit</a>
+          <a href="{% url 'task_delete' task.id %}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="text-center text-muted">No tasks yet. Create one!</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

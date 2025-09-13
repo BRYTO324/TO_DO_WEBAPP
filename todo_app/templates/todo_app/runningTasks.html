@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Running Tasks{% endblock %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-6">Running Tasks</h2>
+<ul class="space-y-4">
+    {% for task in tasks %}
+    <li class="bg-yellow-50 border-l-4 border-yellow-500 p-4 shadow rounded">
+        <h3 class="font-semibold">{{ task.title }}</h3>
+        <p class="text-sm text-gray-600">{{ task.description }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
